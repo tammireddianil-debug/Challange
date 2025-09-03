@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Store Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .stock-low {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pet Store Dashboard Overview</h1>
+    <div class="dashboard-container">
+        <!-- Pet Inventory -->
+        <div class="card">
+            <h2>Pet Inventory</h2>
+            <ul id="pet-inventory"></ul>
+        </div>
+
+        <!-- Product Sales -->
+        <div class="card">
+            <h2>Product Sales (Last 7 Days)</h2>
+            <ul id="product-sales"></ul>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div class="card">
+            <h2>Upcoming Appointments</h2>
+            <ul id="appointments"></ul>
+        </div>
+    </div>
+
+    <script>
+        // JSON Data embedded directly
+        const petStoreData = {
+            "pets": [
+                {"name": "Buddy (Dog)", "breed": "Golden Retriever", "status": "Available"},
+                {"name": "Whiskers (Cat)", "breed": "Siamese", "status": "Available"},
+                {"name": "Patches (Rabbit)", "breed": "Dutch", "status": "Adopted"},
+                {"name": "Bubbles (Fish)", "breed": "Goldfish", "status": "Available"}
+            ],
+            "products": [
+                {"item": "Dog Food (Large Bag)", "sales": 50},
+                {"item": "Cat Litter (Clumping)", "sales": 75},
+                {"item": "Pet Toys Assortment", "sales": 120},
+                {"item": "Flea & Tick Treatment", "sales": 30}
+            ],
+            "appointments": [
+                {"time": "10:00 AM", "service": "Dog Grooming", "client": "Jane Doe"},
+                {"time": "02:30 PM", "service": "Vet Check-up", "client": "John Smith"}
+            ]
+        };
+
+        // Populate Pet Inventory
+        const petInventoryList = document.getElementById('pet-inventory');
+        petStoreData.pets.forEach(pet => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `${pet.name} (${pet.breed}): ${pet.status}`;
+            if (pet.status === "Adopted") { // Example of conditional styling
+                listItem.classList.add('stock-low');
+            }
+            petInventoryList.appendChild(listItem);
+        });
+
+        // Populate Product Sales
+        const productSalesList = document.getElementById('product-sales');
+        petStoreData.products.forEach(product => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `${product.item}: ${product.sales} units sold`;
+            productSalesList.appendChild(listItem);
+        });
+
+        // Populate Upcoming Appointments
+        const appointmentsList = document.getElementById('appointments');
+        petStoreData.appointments.forEach(appointment => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `${appointment.time} - ${appointment.service} for ${appointment.client}`;
+            appointmentsList.appendChild(listItem);
+        });
+    </script>
+</body>
+</html>
